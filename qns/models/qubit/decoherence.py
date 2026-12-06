@@ -90,7 +90,8 @@ def DissipationError(self, p: Optional[float] = 0, **kwargs):
         raise Exception("Error decoherence rate, should be in [0, 1]")
     real_p = get_rand()
     if real_p < p:
-        self.measure()
+        # collapse the qubit without re-entering the measure error model
+        self.state.measure(self)
         self.state = QState([self], state=QUBIT_STATE_0)
 
 
