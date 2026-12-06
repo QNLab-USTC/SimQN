@@ -13,7 +13,7 @@
 #    GNU General Public License for more details.
 #
 #    You should have received a copy of the GNU General Public License
-#    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#    along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 from typing import Any, List, Optional
 import numpy as np
@@ -248,7 +248,7 @@ class Qubit(QuantumModel):
             0: QUBIT_STATE_0 state
             1: QUBIT_STATE_1 state
         """
-        self.measure_error_model(decoherence_rate=self.measure_decoherence_rate)
+        self.measure_error_model(self.measure_decoherence_rate)
         return self.state.measure(self)
 
     def measureX(self):
@@ -282,7 +282,6 @@ class Qubit(QuantumModel):
             0: QUBIT_STATE_0 state
             1: QUBIT_STATE_1 state
         """
-        self.measure_error_model(self.measure_decoherence_rate)
         return self.measure()
 
     def operate(self, operator: Any) -> None:
