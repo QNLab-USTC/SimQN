@@ -9,7 +9,7 @@
 #
 #    This program is distributed in the hope that it will be useful,
 #    but WITHOUT ANY WARRANTY; without even the implied warranty of
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    MERCHANTABILITY or FITNESS OF A PARTICULAR PURPOSE.  See the
 #    GNU General Public License for more details.
 #
 #    You should have received a copy of the GNU General Public License
@@ -88,11 +88,11 @@ class DualBarabasiAlbertTopology(Topology):
             # deal with boundary conditions
             if node_num == 1 and i == 1:
                 n1 = nl[0]
-                nl.append(n1)
+                nl.append(n)
                 if self.link_decoherence is False:
-                    qc = QuantumChannel(name=f"l{n1}-{n2}", **self.qchannel_args)
+                    qc = QuantumChannel(name=f"l{n1}-{n}", **self.qchannel_args)
                 else:
-                    qc = Link_Decoherence_QuantumChannel(name=f"l{n1}-{n2}", **self.qchannel_args)
+                    qc = Link_Decoherence_QuantumChannel(name=f"l{n1}-{n}", **self.qchannel_args)
                     qc.create_entanglement_pool()
                 ll.append(qc)
                 n1.add_qchannel(qc)
@@ -106,9 +106,9 @@ class DualBarabasiAlbertTopology(Topology):
                 choice_list = get_weighted_choice(nl, weighted_choice, self.edges_num2)
             for n_i in choice_list:
                 if self.link_decoherence is False:
-                    qc = QuantumChannel(name=f"l{n1}-{n2}", **self.qchannel_args)
+                    qc = QuantumChannel(name=f"l{n_i}-{n}", **self.qchannel_args)
                 else:
-                    qc = Link_Decoherence_QuantumChannel(name=f"l{n1}-{n2}", **self.qchannel_args)
+                    qc = Link_Decoherence_QuantumChannel(name=f"l{n_i}-{n}", **self.qchannel_args)
                     qc.create_entanglement_pool()
                 ll.append(qc)
                 n.add_qchannel(qc)
